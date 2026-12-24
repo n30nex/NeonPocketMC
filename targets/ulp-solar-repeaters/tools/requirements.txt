@@ -1,1 +1,2 @@
+# USB serial support for configure_ulp.py in the ULP configurator package.
 pyserial==3.5
