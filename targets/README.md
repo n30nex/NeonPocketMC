@@ -33,7 +33,9 @@ These links identify the original commits and their histories. Each project came
 | [rcc6-server](rcc6-server/) | [NeonPocketMC-RCC6-Repeater @ 2b82d8261](https://github.com/n30nex/NeonPocketMC-RCC6-Repeater/commit/2b82d826109dc4418f4dea58fb84fea16e814db1) | `main` |
 | [ulp-solar-repeaters](ulp-solar-repeaters/) | [NeonPocketMC-ULP-Solar-Repeaters @ c12d218cf](https://github.com/n30nex/NeonPocketMC-ULP-Solar-Repeaters/commit/c12d218cf956ccca0186cc1e91f628f4857786de) | `main` |
 
-The RCC6 server import omits two editor debug logs and the unconfigured `.meshlog-review` Git link. All other files and modes match the linked revisions at import. For a tree comparison, run `git rev-parse HEAD:targets/rc52-server` in the suite and `git rev-parse c6567f56d^{tree}` in the original RC52 Repeater clone.
+The RCC6 server import omits two editor debug logs and the unconfigured `.meshlog-review` Git link. All other files and modes match the linked revisions at import. A [separate formatting pass](https://github.com/n30nex/NeonPocketMC/commit/1e88327c20192fecce5994ffde63245d680a5213) normalized inherited whitespace.
+
+For a byte-for-byte comparison, use the [original import](https://github.com/n30nex/NeonPocketMC/commit/10bf8094) before that pass. For example, compare `git rev-parse 10bf8094:targets/rc52-server` in a checkout of the review branch with `git rev-parse c6567f56d^{tree}` in the original RC52 Repeater clone. The two Git tree IDs agree.
 
 ## Release handoff
 
