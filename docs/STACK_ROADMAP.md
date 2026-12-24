@@ -4,7 +4,7 @@ Suite `v1.4.0-rc.2` pins the human-first Ultimate RCC6 companion and service das
 
 ## Released Room Server builds
 
-Room Server source belongs beside the existing repeater/server firmware for each hardware family. The unified repository remains a catalog and never becomes a second copy of the firmware source.
+Room Server source lives beside the repeater firmware in [rc52-server](../targets/rc52-server/) and [rcc6-server](../targets/rcc6-server/). Published source commits remain pinned separately in the suite catalog.
 
 ### RC52
 
