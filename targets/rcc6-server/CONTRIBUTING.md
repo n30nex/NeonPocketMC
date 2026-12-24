@@ -1,6 +1,6 @@
 # Contributing to MeshCore
 
-Thanks for considering contributing to this project!  
+Thanks for considering contributing to this project!
 
 ## How Can I Contribute?
 

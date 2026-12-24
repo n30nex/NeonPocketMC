@@ -4,9 +4,9 @@
 uint32_t deviceOnline = 0x00;
 
 void TDeckBoard::begin() {
-  
+
   ESP32Board::begin();
-  
+
   // Enable peripheral power
   pinMode(PIN_PERF_POWERON, OUTPUT);
   digitalWrite(PIN_PERF_POWERON, HIGH);

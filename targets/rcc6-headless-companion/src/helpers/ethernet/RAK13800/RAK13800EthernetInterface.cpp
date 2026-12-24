@@ -90,7 +90,7 @@ bool RAK13800EthernetInterface::isConnected() const {
 void RAK13800EthernetInterface::loop() {
 
   Ethernet.maintain();
-  
+
   auto newClient = server.accept();
   if (newClient) {
     IPAddress remoteIp = newClient.remoteIP();

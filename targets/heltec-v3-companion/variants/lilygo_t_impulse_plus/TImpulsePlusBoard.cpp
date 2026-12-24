@@ -22,7 +22,7 @@ void TImpulsePlusBoard::begin() {
 
   // set the analog reference to 3.0V (default = 3.6V)
   analogReference(AR_INTERNAL_3_0);
-  
+
   // set the resolution to 12-bit (0..4095)
   analogReadResolution(12); // Can be 8, 10, 12 or 14
 

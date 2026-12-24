@@ -75,11 +75,11 @@ void ThinkNodeM1SensorManager::loop() {
   // Check GPS switch state every second
   if (millis() - last_switch_check > 1000) {
     bool current_switch_state = digitalRead(PIN_GPS_SWITCH);
-    
+
     // Detect switch state change
     if (current_switch_state != last_gps_switch_state) {
       last_gps_switch_state = current_switch_state;
-      
+
       if (current_switch_state == HIGH) {  // Switch is ON
         MESH_DEBUG_PRINTLN("GPS switch ON");
         start_gps();
@@ -88,7 +88,7 @@ void ThinkNodeM1SensorManager::loop() {
         stop_gps();
       }
     }
-    
+
     last_switch_check = millis();
   }
 
@@ -135,4 +135,3 @@ bool ThinkNodeM1SensorManager::setSettingValue(const char* name, const char* val
   }
   return false;  // not supported
 }
-

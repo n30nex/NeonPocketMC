@@ -325,4 +325,3 @@ function parseStatsPackets(buffer: ArrayBuffer): StatsPackets {
 - Packet counters (uint32_t): May wrap after extended high-traffic operation.
 - Time fields (uint32_t): Max ~136 years.
 - SNR (int8_t, scaled by 4): Range -32 to +31.75 dB, 0.25 dB precision.
-

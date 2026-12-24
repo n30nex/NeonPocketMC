@@ -7,7 +7,7 @@ void SerialWifiInterface::begin(int port) {
 }
 
 // ---------- public methods
-void SerialWifiInterface::enable() { 
+void SerialWifiInterface::enable() {
   if (_isEnabled) return;
 
   _isEnabled = true;
@@ -70,7 +70,7 @@ size_t SerialWifiInterface::checkRecvFrame(uint8_t dest[]) {
 
     // forget received frame header
     resetReceivedFrameHeader();
-    
+
   }
 
   if (client.connected()) {
@@ -87,7 +87,7 @@ size_t SerialWifiInterface::checkRecvFrame(uint8_t dest[]) {
 
   if (deviceConnected) {
     if (send_queue_len > 0) {   // first, check send queue
-      
+
       _last_write = millis();
       int len = send_queue[0].len;
 
@@ -164,7 +164,7 @@ size_t SerialWifiInterface::checkRecvFrame(uint8_t dest[]) {
         return frame_length;
 
       }
-      
+
     }
   }
 

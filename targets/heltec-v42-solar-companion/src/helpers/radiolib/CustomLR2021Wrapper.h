@@ -39,7 +39,7 @@ public:
       if (tSym >= 16.0f) {
         tmp[i].ldro = true;
       } else {
-        tmp[i].ldro = false; 
+        tmp[i].ldro = false;
       }
       tmp[i].invertIQ = false;
       tmp[i].syncWord = 0x12;
@@ -54,7 +54,7 @@ public:
     } else {
       return false;
     }
-    
+
     return true;
   }
 
@@ -88,7 +88,7 @@ public:
   float getLastSNR() const override { return ((CustomLR2021 *)_radio)->getSNR(); }
 
   uint8_t getSpreadingFactor() const override { return ((CustomLR2021 *)_radio)->getSpreadingFactor(); }
-  
+
   bool setRxBoostedGainMode(bool en) override {
     ((CustomLR2021 *)_radio)->standby(); // LR2021 must be in standby to accept setRxBoostedGainMode
     int16_t status = ((CustomLR2021 *)_radio)->setRxBoostedGainMode(en ? LR2021_RX_BOOST_LEVEL: 0);

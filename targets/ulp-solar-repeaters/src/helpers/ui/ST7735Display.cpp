@@ -255,7 +255,7 @@ static const uint8_t PROGMEM
       0x00, 0x00,                   //     XSTART = 0
       0x00, 0x9F },                 //     XEND = 159
 
-  Rcmd2invert[] = {      // Tracker V1, part 2 
+  Rcmd2invert[] = {      // Tracker V1, part 2
     1,                              //  1 command in list:
     ST77XX_INVON,  0 },             //    1: Display is inverted
 
@@ -295,7 +295,7 @@ static void sendCommand(uint8_t com) {
     set_CS(HIGH);
     digitalWrite(PIN_TFT_DC, HIGH);
 }
-    
+
 static void WriteData(uint8_t data) {
     digitalWrite(PIN_TFT_CS, LOW);
     _spi->beginTransaction(_spiSettings);
@@ -443,7 +443,7 @@ bool ST7735Display::begin() {
       Serial.printf("ST7735Display: failed to alloc canvas");
     }
   }
-  
+
   if (!_isOn) {
     if (_peripher_power) _peripher_power->claim();
 
@@ -456,7 +456,7 @@ bool ST7735Display::begin() {
 #ifdef ESP_PLATFORM
     _spi->begin(PIN_TFT_SCL, -1 /* _miso */, PIN_TFT_SDA /* _mosi */, -1);
 #else
-    _spi->begin(); 
+    _spi->begin();
 #endif
     _spi->setClockDivider(SPI_CLOCK_DIV2);
 
@@ -471,9 +471,9 @@ bool ST7735Display::begin() {
 #endif
 
     _resetAndInit();
-    
+
     sendCommand(ST77XX_DISPON);
-    
+
     _isOn = true;
   }
   return true;
@@ -499,11 +499,11 @@ void ST7735Display::_resetAndInit() {
 #endif
     displayInit(Rcmd3);
     setRotation(DISPLAY_ROTATION);
-    
+
     // clear the buffer before display on
     sprite->fillScreen(ST77XX_BLACK);
     endFrame();
-    
+
     // turn on backlight
     digitalWrite(PIN_TFT_LEDA_CTL, PIN_TFT_LEDA_CTL_ACTIVE);
 

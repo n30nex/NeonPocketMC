@@ -20,7 +20,7 @@ public:
 
   }
 
-  bool isReceivingPacket() override { 
+  bool isReceivingPacket() override {
     return ((CustomLLCC68 *)_radio)->isReceiving();
   }
   float getCurrentRSSI() override {

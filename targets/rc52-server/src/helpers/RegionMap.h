@@ -58,5 +58,5 @@ public:
 
   void    exportTo(Stream& out) const;
   size_t  exportTo(char *dest, size_t max_len) const;
- 
+
 };

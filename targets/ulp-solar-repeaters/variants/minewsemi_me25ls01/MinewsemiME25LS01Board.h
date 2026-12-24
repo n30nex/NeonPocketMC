@@ -13,7 +13,7 @@
 #define  P_LORA_SCLK    (32 + 15)  // P1.15
 #define  P_LORA_MISO    (0 + 29)   // P0.29
 #define  P_LORA_MOSI    (0 + 2)    // P0.2
- 
+
 #define LR11X0_DIO_AS_RF_SWITCH  true
 #define LR11X0_DIO3_TCXO_VOLTAGE   1.6
 
@@ -54,11 +54,11 @@ public:
         pinMode(GPS_RESETB, OUTPUT);
         digitalWrite(GPS_RESETB, LOW);
     #endif
-    
+
     #ifdef BUZZER_EN
         digitalWrite(BUZZER_EN, LOW);
     #endif
-    
+
     #ifdef LED_PIN
     digitalWrite(LED_PIN, LOW);
     #endif

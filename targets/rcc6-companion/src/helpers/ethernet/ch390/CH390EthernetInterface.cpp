@@ -73,7 +73,7 @@ bool CH390EthernetInterface::isConnected() const {
 }
 
 void CH390EthernetInterface::loop() {
-  
+
   if (server.hasClient()) {
     auto newClient = server.available();
     if (newClient) {

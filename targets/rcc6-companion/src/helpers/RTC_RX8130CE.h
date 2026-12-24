@@ -19,7 +19,7 @@ class RTC_RX8130CE : RTC_I2C {
         bool setTime(struct tm *t);
         bool getTime(struct tm *t);
         void adjust(DateTime t);
-        
+
         DateTime now();
         uint32_t unixtime();
 

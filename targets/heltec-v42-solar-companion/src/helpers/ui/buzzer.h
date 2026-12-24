@@ -3,7 +3,7 @@
 #include <Arduino.h>
 #include <NonBlockingRtttl.h>
 
-/* class abstracts underlying RTTTL library 
+/* class abstracts underlying RTTTL library
 
     Just a simple implementation to start.  At the moment use same
     melody for message and discovery

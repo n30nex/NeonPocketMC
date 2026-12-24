@@ -8,7 +8,7 @@
 #include <ESP32_CH390.h>
 
 class CH390EthernetInterface : public SerialEthernetInterface {
-  
+
   bool _isConnected;
   WiFiServer server;
   WiFiClient client;
@@ -17,7 +17,7 @@ class CH390EthernetInterface : public SerialEthernetInterface {
     CH390EthernetInterface(){
       _isConnected = false;
     }
-    
+
     bool begin();
     void loop() override;
 

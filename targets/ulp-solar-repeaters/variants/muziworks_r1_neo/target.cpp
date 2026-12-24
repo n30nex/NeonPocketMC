@@ -11,7 +11,7 @@ WRAPPER_CLASS radio_driver(radio, board);
   NullDisplayDriver display;
 #endif
 
-#ifdef PIN_USER_BTN 
+#ifdef PIN_USER_BTN
 MomentaryButton user_btn(PIN_USER_BTN, 1000, true);
 #endif
 

@@ -26,7 +26,7 @@ class AdvertDataBuilder {
 public:
   AdvertDataBuilder(uint8_t adv_type) : _type(adv_type), _name(NULL), _has_loc(false) { }
   AdvertDataBuilder(uint8_t adv_type, const char* name) : _type(adv_type), _name(name), _has_loc(false) { }
-  AdvertDataBuilder(uint8_t adv_type, const char* name, double lat, double lon) : 
+  AdvertDataBuilder(uint8_t adv_type, const char* name, double lat, double lon) :
       _type(adv_type), _name(name), _has_loc(true), _lat(lat * 1E6), _lon(lon * 1E6)  { }
 
   void setFeat1(uint16_t extra) { _extra1 = extra; }

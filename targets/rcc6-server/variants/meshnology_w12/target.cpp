@@ -59,7 +59,7 @@ bool radio_init() {
   if (err != 1) return err;
 #endif
 
-#ifdef RF_SWITCH_TABLE 
+#ifdef RF_SWITCH_TABLE
   radio.setRfSwitchTable(rfswitch_dios, rfswitch_table);
 #endif
 
@@ -70,4 +70,3 @@ mesh::LocalIdentity radio_new_identity() {
   RadioNoiseListener rng(radio);
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
-

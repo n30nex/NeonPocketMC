@@ -4,13 +4,13 @@
  * @brief Header file for Class RAK12035
  * @version 0.1
  * @date 2021-11-20
- * 
+ *
  * Updates for MeshCore integration
  * Ken Privitt
  * 2/26/2026
- * 
+ *
  * @copyright Copyright (c) 2021
- * 
+ *
  */
 #ifndef RAK12035_SOILMOISTURE_H
 #define RAK12035_SOILMOISTURE_H
@@ -48,7 +48,7 @@ public:
     void setup(TwoWire& i2c);
     bool begin(uint8_t addr);
     bool getEvent(uint8_t *humidity, uint16_t *temperature);
-   
+
     uint16_t get_sensor_capacitance();                      //Command 01 - (r) 2 byte
     uint8_t get_I2C_address();                              //Command 02 - (r) 1 byte
     bool set_sensor_addr(uint8_t addr);                     //Command 03 - (w) 1 byte
@@ -65,7 +65,7 @@ public:
     bool read_rak12035(uint8_t cmd, uint8_t *data, uint8_t length);
     bool write_rak12035(uint8_t cmd, uint8_t *data, uint8_t length);
 
-    bool query_sensor(); 
+    bool query_sensor();
     bool sensor_on();
     bool reset();
 

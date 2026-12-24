@@ -159,7 +159,7 @@ int MQTTMessageBuilder::buildPacketJSON(
   size_t buffer_size
 ) {
   if (!packet) return 0;
-  
+
   // One wall-clock read: tv_sec feeds both the timestamp and the UTC time/date
   // fields below (kept consistent), tv_usec is the real sub-second.
   struct timeval now_tv;
@@ -167,10 +167,10 @@ int MQTTMessageBuilder::buildPacketJSON(
   time_t now = now_tv.tv_sec;
   char timestamp[40];
   formatIsoTimestampForMqtt(now, now_tv.tv_usec, timezone, timestamp, sizeof(timestamp));
-  
+
   // Packet time/date: UTC (gmtime), same family as meshcoretomqtt serial fields
   struct tm* utc_timeinfo = gmtime(&now);
-  
+
   // Format time and date (ALWAYS UTC)
   char time_str[16];
   char date_str[16];
@@ -181,7 +181,7 @@ int MQTTMessageBuilder::buildPacketJSON(
     strcpy(time_str, "12:00:00");
     strcpy(date_str, "01/01/2024");
   }
-  
+
   // Convert packet to hex
   char raw_hex[WIRE_HEX_SCRATCH_SIZE];
   packetToHex(packet, raw_hex, sizeof(raw_hex));
@@ -189,17 +189,17 @@ int MQTTMessageBuilder::buildPacketJSON(
   // Get packet characteristics
   int packet_type = packet->getPayloadType();
   const char* route_str = getRouteTypeString(packet->isRouteDirect() ? 1 : 0);
-  
+
   // Create proper packet hash using MeshCore's calculatePacketHash method
   char hash_str[17];
   uint8_t packet_hash[MAX_HASH_SIZE];
   packet->calculatePacketHash(packet_hash);
   bytesToHex(packet_hash, MAX_HASH_SIZE, hash_str, sizeof(hash_str));
-  
+
   // Routing path (direct packets only): pass raw hop bytes to buildPacketMessage,
   // which emits them as an array of lowercase hex hop tokens.
   bool has_path = packet->isRouteDirect() && packet->getPathHashCount() > 0;
-  
+
   return buildPacketMessage(
     doc,
     origin, origin_id, timestamp,
@@ -236,7 +236,7 @@ int MQTTMessageBuilder::buildPacketJSONFromRaw(
   size_t buffer_size
 ) {
   if (!packet || !raw_data || raw_len <= 0) return 0;
-  
+
   // One wall-clock read: tv_sec feeds both the timestamp and the UTC time/date
   // fields below (kept consistent), tv_usec is the real sub-second.
   struct timeval now_tv;
@@ -244,9 +244,9 @@ int MQTTMessageBuilder::buildPacketJSONFromRaw(
   time_t now = now_tv.tv_sec;
   char timestamp[40];
   formatIsoTimestampForMqtt(now, now_tv.tv_usec, timezone, timestamp, sizeof(timestamp));
-  
+
   struct tm* utc_timeinfo = gmtime(&now);
-  
+
   // Format time and date (ALWAYS UTC)
   char time_str[16];
   char date_str[16];
@@ -257,26 +257,26 @@ int MQTTMessageBuilder::buildPacketJSONFromRaw(
     strcpy(time_str, "12:00:00");
     strcpy(date_str, "01/01/2024");
   }
-  
+
   // Convert raw radio data to hex (this includes radio headers). bytesToHex() emits
   // an empty string rather than truncating if raw_len exceeds the protocol maximum.
   char raw_hex[WIRE_HEX_SCRATCH_SIZE];
   bytesToHex(raw_data, raw_len, raw_hex, sizeof(raw_hex));
-  
+
   // Get packet characteristics from the parsed packet
   int packet_type = packet->getPayloadType();
   const char* route_str = getRouteTypeString(packet->isRouteDirect() ? 1 : 0);
-  
+
   // Create proper packet hash using MeshCore's calculatePacketHash method
   char hash_str[17];
   uint8_t packet_hash[MAX_HASH_SIZE];
   packet->calculatePacketHash(packet_hash);
   bytesToHex(packet_hash, MAX_HASH_SIZE, hash_str, sizeof(hash_str));
-  
+
   // Routing path (direct packets only): pass raw hop bytes to buildPacketMessage,
   // which emits them as an array of lowercase hex hop tokens.
   bool has_path = packet->isRouteDirect() && packet->getPathHashCount() > 0;
-  
+
   return buildPacketMessage(
     doc,
     origin, origin_id, timestamp,
@@ -360,10 +360,10 @@ void MQTTMessageBuilder::packetToHex(mesh::Packet* packet, char* hex, size_t hex
   if (!canSerializePacket(packet, sizeof(raw_buf))) return;
   uint8_t raw_len = packet->writeTo(raw_buf);
   if (raw_len == 0) return;
-  
+
   // Check if hex buffer is large enough (2 hex chars per byte + null terminator)
   if (hex_size < (size_t)raw_len * 2 + 1) return;
-  
+
   // Convert serialized packet to hex
   bytesToHex(raw_buf, raw_len, hex, hex_size);
 }

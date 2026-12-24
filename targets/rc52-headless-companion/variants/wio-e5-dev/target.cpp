@@ -26,7 +26,7 @@ SensorManager sensors;
 
 bool radio_init() {
 //  rtc_clock.begin(Wire);
-  
+
 // #ifdef SX126X_DIO3_TCXO_VOLTAGE
 //   float tcxo = SX126X_DIO3_TCXO_VOLTAGE;
 // #else
@@ -42,13 +42,13 @@ bool radio_init() {
     Serial.println(status);
     return false;  // fail
   }
-    
+
   #ifdef RX_BOOSTED_GAIN
     radio.setRxBoostedGainMode(RX_BOOSTED_GAIN);
   #endif
- 
+
   radio.setCRC(1);
-  
+
   return true;  // success
 }
 

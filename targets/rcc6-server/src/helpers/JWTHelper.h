@@ -5,7 +5,7 @@
 
 /**
  * JWT Helper for creating authentication tokens
- * 
+ *
  * This class provides functionality to create JWT-style authentication tokens
  * signed with Ed25519 private keys for MQTT authentication.
  */
@@ -13,7 +13,7 @@ class JWTHelper {
 public:
   /**
    * Create an authentication token for MQTT authentication
-   * 
+   *
    * @param identity LocalIdentity instance for signing
    * @param audience Audience string (e.g., "mqtt-us-v1.letsmesh.net")
    * @param issuedAt Unix timestamp (0 for current time)
@@ -40,7 +40,7 @@ public:
 private:
   /**
    * Base64 URL encode data
-   * 
+   *
    * @param input Input data
    * @param inputLen Length of input data
    * @param output Output buffer
@@ -48,19 +48,19 @@ private:
    * @return Length of encoded data, or 0 on error
    */
   static size_t base64UrlEncode(const uint8_t* input, size_t inputLen, char* output, size_t outputSize);
-  
+
   /**
    * Create JWT header
-   * 
+   *
    * @param output Output buffer
    * @param outputSize Size of output buffer
    * @return Length of header, or 0 on error
    */
   static size_t createHeader(char* output, size_t outputSize);
-  
+
   /**
    * Create JWT payload
-   * 
+   *
    * @param publicKey Public key in hex format
    * @param audience Audience string
    * @param issuedAt Issued at timestamp
@@ -83,5 +83,5 @@ private:
     const char* client = nullptr,
     const char* email = nullptr
   );
-  
+
 };

@@ -1,6 +1,6 @@
 #include "Button.h"
 
-Button::Button(uint8_t pin, bool activeState) 
+Button::Button(uint8_t pin, bool activeState)
     : _pin(pin), _activeState(activeState), _isAnalog(false), _analogThreshold(20) {
     _currentState = false;  // Initialize as not pressed
     _lastState = _currentState;
@@ -19,20 +19,20 @@ void Button::begin() {
 
 void Button::update() {
     uint32_t now = millis();
-    
+
     // Read button at specified interval
     if (now - _lastReadTime < BUTTON_READ_INTERVAL_MS) {
         return;
     }
     _lastReadTime = now;
-    
+
     bool newState = readButton();
-    
+
     // Check if state has changed
     if (newState != _lastState) {
         _stateChangeTime = now;
     }
-    
+
     // Debounce check
     if ((now - _stateChangeTime) > BUTTON_DEBOUNCE_TIME_MS) {
         if (newState != _currentState) {
@@ -40,9 +40,9 @@ void Button::update() {
             handleStateChange();
         }
     }
-    
+
     _lastState = newState;
-    
+
     // Handle multi-click timeout
     if (_state == WAITING_FOR_MULTI_CLICK && (now - _releaseTime) > BUTTON_CLICK_TIMEOUT_MS) {
         // Timeout reached, process the clicks
@@ -59,7 +59,7 @@ void Button::update() {
         _clickCount = 0;
         _state = IDLE;
     }
-    
+
     // Handle long press while button is held
     if (_state == PRESSED && (now - _pressTime) > BUTTON_LONG_PRESS_TIME_MS) {
         triggerEvent(LONG_PRESS);
@@ -78,7 +78,7 @@ bool Button::readButton() {
 
 void Button::handleStateChange() {
     uint32_t now = millis();
-    
+
     if (_currentState) {
         // Button pressed
         _pressTime = now;
@@ -88,7 +88,7 @@ void Button::handleStateChange() {
         // Button released
         if (_state == PRESSED) {
             uint32_t pressDuration = now - _pressTime;
-            
+
             if (pressDuration < BUTTON_LONG_PRESS_TIME_MS) {
                 // Short press detected
                 _clickCount++;
@@ -105,7 +105,7 @@ void Button::handleStateChange() {
 
 void Button::triggerEvent(EventType event) {
     _lastEvent = event;
-    
+
     switch (event) {
         case ANY_PRESS:
             if (_onAnyPress) _onAnyPress();

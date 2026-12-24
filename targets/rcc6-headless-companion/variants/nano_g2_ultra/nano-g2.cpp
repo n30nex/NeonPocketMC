@@ -17,7 +17,7 @@ void NanoG2Ultra::begin()
   digitalWrite(EXT_NOTIFY_OUT, LOW);
 
   pinMode(GPS_EN, OUTPUT); // Initialize GPS power pin
-  
+
   Wire.begin();
   pinMode(SX126X_POWER_EN, OUTPUT);
   digitalWrite(SX126X_POWER_EN, HIGH);

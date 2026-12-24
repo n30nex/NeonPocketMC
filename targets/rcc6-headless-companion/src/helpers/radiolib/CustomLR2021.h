@@ -11,7 +11,7 @@ class CustomLR2021 : public LR2021 {
 
     bool std_init(SPIClass* spi = NULL)
     {
-      
+
   #ifdef LR2021_TCXO_VOLTAGE
       float tcxo = LR2021_TCXO_VOLTAGE;
   #else
@@ -50,18 +50,18 @@ class CustomLR2021 : public LR2021 {
         Serial.println(status);
         return false;  // fail
       }
-    
+
       setCRC(2);
       explicitHeader();
 
-      
+
     #ifdef LR2021_RX_BOOSTED_GAIN
       setRxBoostedGainMode(LR2021_RX_BOOSTED_GAIN);
     #endif
 
       return true;  // success
     }
-    
+
     float getFreqMHz() const { return freqMHz; }
 
     bool getRxBoostedGainMode() const { return _rx_boosted; }

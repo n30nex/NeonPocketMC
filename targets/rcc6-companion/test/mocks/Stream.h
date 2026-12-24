@@ -23,7 +23,7 @@ public:
         }
         return write((const uint8_t *) str, strlen(str));
     }
-    virtual size_t write(const uint8_t *buffer, size_t size) { 
+    virtual size_t write(const uint8_t *buffer, size_t size) {
         size_t t = 0;
         for (int i = 0; i < size; i++) { t += write(buffer[i]); }
         return t;
@@ -46,8 +46,8 @@ public:
     size_t print(const char* str) { return write(str); }
 
     //size_t println(void)  { return 0; }
-    
-    virtual void flush() { /* Empty implementation for backward compatibility */ }    
+
+    virtual void flush() { /* Empty implementation for backward compatibility */ }
 };
 
 class Stream: public Print
@@ -59,7 +59,7 @@ public:
     virtual int read() { return -1; }
     virtual int peek() { return 0; }
 
-    virtual size_t readBytes(char *buffer, size_t length) { 
+    virtual size_t readBytes(char *buffer, size_t length) {
         size_t i = 0;
         while (i < length && available()) {
             buffer[i++] = read();

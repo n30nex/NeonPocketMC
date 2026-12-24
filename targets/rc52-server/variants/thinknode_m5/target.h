@@ -28,6 +28,3 @@ extern PCA9557 expander;
 
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
-
-
- 

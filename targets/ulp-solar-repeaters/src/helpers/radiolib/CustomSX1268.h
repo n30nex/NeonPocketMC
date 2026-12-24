@@ -55,9 +55,9 @@ class CustomSX1268 : public SX1268 {
         Serial.println(status);
         return false;  // fail
       }
-    
+
       setCRC(1);
-  
+
   #ifdef SX126X_CURRENT_LIMIT
       setCurrentLimit(SX126X_CURRENT_LIMIT);
   #endif
@@ -75,7 +75,7 @@ class CustomSX1268 : public SX1268 {
       #define SX126X_TXEN RADIOLIB_NC
     #endif
       setRfSwitchPins(SX126X_RXEN, SX126X_TXEN);
-  #endif 
+  #endif
 
       return true;  // success
     }
@@ -127,7 +127,7 @@ class CustomSX1268 : public SX1268 {
       _activityAt = 0; _headerSeen = false;
       return false;
     }
-    
+
     void setPreambleMillis(uint32_t preambleMillis) {
       _preambleMillis = preambleMillis;
       MESH_DEBUG_PRINTLN("Set _preambleMillis=%u", _preambleMillis);

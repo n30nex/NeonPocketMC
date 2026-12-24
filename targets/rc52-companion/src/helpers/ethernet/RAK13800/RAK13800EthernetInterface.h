@@ -5,7 +5,7 @@
 #include <RAK13800_W5100S.h>
 
 class RAK13800EthernetInterface : public SerialEthernetInterface {
-  
+
   bool _isConnected;
   EthernetServer server;
   EthernetClient client;
@@ -14,7 +14,7 @@ class RAK13800EthernetInterface : public SerialEthernetInterface {
     RAK13800EthernetInterface() : server(EthernetServer(ETHERNET_TCP_PORT)) {
       _isConnected = false;
     }
-    
+
     bool begin();
     void loop() override;
 

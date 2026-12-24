@@ -95,7 +95,7 @@
 #define BUTTON_PIN2             PIN_BUTTON2 // BUTTON C
 
 ////////////////////////////////////////////////////////////////////////////////
-// Lora (Acsip S62F) 
+// Lora (Acsip S62F)
 
 #define  USE_SX1262
 #define  P_LORA_SCLK               PIN_SPI_SCK

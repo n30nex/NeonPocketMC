@@ -65,9 +65,9 @@ class CustomSX1262 : public SX1262 {
         Serial.println(status);
         return false;  // fail
       }
-    
+
       setCRC(1);
-  
+
   #ifdef SX126X_CURRENT_LIMIT
       setCurrentLimit(SX126X_CURRENT_LIMIT);
   #endif
@@ -85,7 +85,7 @@ class CustomSX1262 : public SX1262 {
       #define SX126X_TXEN RADIOLIB_NC
     #endif
       setRfSwitchPins(SX126X_RXEN, SX126X_TXEN);
-  #endif 
+  #endif
 
   // for improved RX with Heltec v4
   #ifdef SX126X_REGISTER_PATCH

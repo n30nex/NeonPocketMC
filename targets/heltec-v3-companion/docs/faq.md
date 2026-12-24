@@ -323,7 +323,7 @@ Usage: `set path.hash.mode {0|1|2}`:
 │ 1              │ 2 bytes               │
 ├────────────────┼───────────────────────┤
 │ 2              │ 3 bytes               │
-└────────────────┴───────────────────────┘  
+└────────────────┴───────────────────────┘
 ```
 
 It is safe to set your 1.14+ repeaters to mode 1 or 2.
@@ -815,7 +815,7 @@ For companion radios, you can set these radios' transmit power in the smartphone
 | **Station G2** <br> [Reference](https://wiki.uniteng.com/en/meshtastic/station-g2) | US915 Max Output                    | 19 dBm               | 36.5 dBm (4.46W)       |                                                                                                                                                |
 |                                                                                    | US915 Max at 1dB compression point  | 16 dBm               | 35 dBm (3.16W)         | 1dB compression point                                                                                                                          |
 |                                                                                    | EU868  Max at 1dB compression point | 15 dBm               | 34.5 dBm (2.82W)       | 1dB compression point                                                                                                                          |
-|                                                                                    | US915 1W Output                     | 10 dBm               | 1W                     | Refer to your local government's requirements                                                                                                  | 
+|                                                                                    | US915 1W Output                     | 10 dBm               | 1W                     | Refer to your local government's requirements                                                                                                  |
 |                                                                                    | EU868 1W Output                     | 9 dBm                | 1W                     | Refer to your local government's requirements                                                                                                  |
 | **Ikoka Stick E22-900M30S**                                                        | 1W Model                            | 19 dBm               | 1W                     | **DO NOT EXCEED** (Risk of burn out) [data sheet](https://www.cdebyte.com/pdf-down.aspx?id=4216)                                               |
 | **Ikoka Stick E22-900M33S**                                                        | 2W Model                            | 9 dBm                | 2W                     | **DO NOT EXCEED** (Risk of burn out) [data sheet](https://www.cdebyte.com/pdf-down.aspx?id=4216) Refer to your local government's requirements |

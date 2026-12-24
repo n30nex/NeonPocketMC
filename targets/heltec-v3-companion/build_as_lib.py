@@ -14,7 +14,7 @@ src_filter = [
 
 # add build and include dirs according to CPPDEFINES
 for item in menv.get("CPPDEFINES", []):
- 
+
     # PLATFORM HANDLING
     if item == "STM32_PLATFORM":
         src_filter.append("+<helpers/stm32/*>")
@@ -24,7 +24,7 @@ for item in menv.get("CPPDEFINES", []):
         src_filter.append("+<helpers/nrf52/*>")
     elif item == "RP2040_PLATFORM":
         src_filter.append("+<helpers/rp2040/*>")
-    
+
     # DISPLAY HANDLING
     elif isinstance(item, tuple) and item[0] == "DISPLAY_CLASS":
         display_class = item[1]
@@ -37,7 +37,7 @@ for item in menv.get("CPPDEFINES", []):
     elif isinstance(item, tuple) and item[0] == "MC_VARIANT":
         variant_name = item[1]
         src_filter.append(f"+<../variants/{variant_name}>")
-    
+
     # INCLUDE EXAMPLE CODE IN BUILD (to provide your own support files without touching the tree)
     elif isinstance(item, tuple) and item[0] == "BUILD_EXAMPLE":
         example_name = item[1]
@@ -58,7 +58,7 @@ for item in menv.get("CPPDEFINES", []):
             print("***** PLEASE DEFINE EXAMPLE FIRST *****")
             break
         src_filter.append(f"+<../examples/{example_name}/{ui_flavor}/*.cpp>")
-        
+
 menv.Replace(SRC_FILTER=src_filter)
 
 #print (menv.Dump())

@@ -49,7 +49,7 @@ void AsyncElegantOtaClass::begin(AsyncWebServer *server, const char* username, c
                 return request->requestAuthentication();
             }
         }
-        // the request handler is triggered after the upload has finished... 
+        // the request handler is triggered after the upload has finished...
         // create the response, add header, and send response
         AsyncWebServerResponse *response = request->beginResponse((Update.hasError())?500:200, "text/plain", (Update.hasError())?"FAIL":"OK");
         response->addHeader("Connection", "close");
@@ -94,7 +94,7 @@ void AsyncElegantOtaClass::begin(AsyncWebServer *server, const char* username, c
                 return request->send(400, "text/plain", "OTA could not begin");
             }
         }
-            
+
         if (final) { // if the final flag is set then this is the last frame of data
             if (!Update.end(true)) { //true to set the size to the current progress
                 Update.printError(Serial);

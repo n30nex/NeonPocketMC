@@ -438,11 +438,11 @@ void CommonCLI::handleCommand(uint32_t sender_timestamp, char* command, char* re
         if (_prefs->powersaving_enabled && l->isPowerSavingEnabled()) { // GPS Power Saving
           if (enabled) {
             unsigned long mins = (l->getNextSleep() - millis()) / 60000UL;
-            sprintf(reply, "on (powersaving, sleep in %luh %lum), %s, %s, %d sats", 
-              mins / 60UL, 
+            sprintf(reply, "on (powersaving, sleep in %luh %lum), %s, %s, %d sats",
+              mins / 60UL,
               mins % 60UL,
-              active ? "active" : "deactivated", 
-              fix ? "fix" : "no fix", 
+              active ? "active" : "deactivated",
+              fix ? "fix" : "no fix",
               sats);
           } else {
             unsigned long mins = (l->getNextWake() - millis()) / 60000UL;
@@ -764,7 +764,7 @@ void CommonCLI::handleSetCmd(uint32_t sender_timestamp, char* command, char* rep
       strcpy(reply, "OK");
     } else {
       strcpy(reply, "Error, max 64");
-    } 
+    }
   } else if (memcmp(config, "flood.max.advert ", 17) == 0) {
     uint8_t m = atoi(&config[17]);
     if (m <= 64) {
@@ -1121,7 +1121,7 @@ void CommonCLI::handleGetCmd(uint32_t sender_timestamp, char* command, char* rep
     char* tmp = reply;
     for (int i = 0; i < 3 && _prefs->extra_sf[i] != 0; i++) {
       tmp += sprintf(tmp, "%s%d", (i == 0) ? "" : ",", _prefs->extra_sf[i]);
-    } 
+    }
     if (tmp == reply) {
       sprintf(reply, "No extra SF configured");
     }
@@ -1307,7 +1307,7 @@ void CommonCLI::handleRegionCmd(char* command, char* reply) {
   } else if (n >= 3 && strcmp(parts[1], "list") == 0) {
     uint8_t mask = 0;
     bool invert = false;
-    
+
     if (strcmp(parts[2], "allowed") == 0) {
       mask = REGION_DENY_FLOOD;
       invert = false;  // list regions that DON'T have DENY flag
@@ -1318,7 +1318,7 @@ void CommonCLI::handleRegionCmd(char* command, char* reply) {
       strcpy(reply, "Err - use 'allowed' or 'denied'");
       return;
     }
-    
+
     int len = _region_map->exportNamesTo(reply, 160, mask, invert);
     if (len == 0) {
       strcpy(reply, "-none-");

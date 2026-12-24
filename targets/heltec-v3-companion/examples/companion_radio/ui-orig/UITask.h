@@ -49,7 +49,7 @@ class UITask : public AbstractUITask {
   void renderCurrScreen();
   void userLedHandler();
   void renderBatteryIndicator(uint16_t batteryMilliVolts);
-  
+
   // Button action handlers
   void handleButtonAnyPress();
   void handleButtonShortPress();
@@ -58,7 +58,7 @@ class UITask : public AbstractUITask {
   void handleButtonQuadruplePress();
   void handleButtonLongPress();
 
- 
+
 public:
 
   UITask(mesh::MainBoard* board, MultiSerialInterface* serial) : AbstractUITask(board, serial), _display(NULL), _sensors(NULL) {

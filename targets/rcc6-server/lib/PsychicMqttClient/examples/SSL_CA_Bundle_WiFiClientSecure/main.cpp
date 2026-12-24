@@ -119,17 +119,17 @@ void setup()
     mqttClient.onTopic(topic.c_str(), 0, [&](const char *topic, const char *payload, int retain, int qos, bool dup)
                        {
                         /**
-                         * Using a lambda callback function is a very convenient way to handle the 
-                         * received message. The function will be called when a message is received. 
-                         * 
+                         * Using a lambda callback function is a very convenient way to handle the
+                         * received message. The function will be called when a message is received.
+                         *
                          * The parameters are:
                          * - topic: The topic of the received message
                          * - payload: The payload of the received message
                          * - retain: The retain flag of the received message
                          * - qos: The qos of the received message
                          * - dup: The duplicate flag of the received message
-                         * 
-                         * It is important not to do any heavy calculations, hardware access, delays or 
+                         *
+                         * It is important not to do any heavy calculations, hardware access, delays or
                          * blocking code in the callback function.
                         */
                         Serial.printf("Received Topic: %s\r\n", topic);

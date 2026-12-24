@@ -8,7 +8,7 @@
 class MyMesh : public SensorMesh {
 public:
   MyMesh(mesh::MainBoard& board, mesh::Radio& radio, mesh::MillisecondClock& ms, mesh::RNG& rng, mesh::RTCClock& rtc, mesh::MeshTables& tables)
-     : SensorMesh(board, radio, ms, rng, rtc, tables), 
+     : SensorMesh(board, radio, ms, rng, rtc, tables),
        battery_data(12*24, 5*60)    // 24 hours worth of battery data, every 5 minutes
   {
   }

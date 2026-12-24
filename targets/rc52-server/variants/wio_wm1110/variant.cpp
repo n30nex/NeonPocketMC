@@ -74,7 +74,7 @@ void initVariant()
   pinMode(SENSOR_AIN_4, INPUT);
   pinMode(SENSOR_AIN_5, INPUT);
   pinMode(SENSOR_AIN_6, INPUT);
-  
+
   // Sensor interrupts as inputs
   pinMode(LIS3DH_INT_PIN_1, INPUT);
   pinMode(LIS3DH_INT_PIN_2, INPUT);
@@ -89,4 +89,3 @@ void initVariant()
   digitalWrite(LED_RED, LOW);
   digitalWrite(SENSOR_POWER_PIN, LOW);  // Sensors powered off initially
 }
-

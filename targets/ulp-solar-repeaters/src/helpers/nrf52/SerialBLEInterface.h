@@ -22,10 +22,10 @@ class SerialBLEInterface : public BaseSerialInterface {
   };
 
   #define FRAME_QUEUE_SIZE  12
-  
+
   uint8_t send_queue_len;
   Frame send_queue[FRAME_QUEUE_SIZE];
-  
+
   uint8_t recv_queue_len;
   Frame recv_queue[FRAME_QUEUE_SIZE];
 

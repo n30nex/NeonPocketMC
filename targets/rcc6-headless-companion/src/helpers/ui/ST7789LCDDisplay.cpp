@@ -55,9 +55,9 @@ bool ST7789LCDDisplay::begin() {
 
     display.fillScreen(ST77XX_BLACK);
     display.setTextColor(ST77XX_WHITE);
-    display.setTextSize(2 * DISPLAY_SCALE_X); 
+    display.setTextSize(2 * DISPLAY_SCALE_X);
     display.cp437(true); // Use full 256 char 'Code Page 437' font
-  
+
     _isOn = true;
   }
 

@@ -5,7 +5,7 @@
 #define RECV_STATE_LEN1_FOUND  2
 #define RECV_STATE_LEN2_FOUND  3
 
-void ArduinoSerialInterface::enable() { 
+void ArduinoSerialInterface::enable() {
   _isEnabled = true;
   _state = RECV_STATE_IDLE;
 }
@@ -13,7 +13,7 @@ void ArduinoSerialInterface::disable() {
   _isEnabled = false;
 }
 
-bool ArduinoSerialInterface::isConnected() const { 
+bool ArduinoSerialInterface::isConnected() const {
   return true;   // no way of knowing, so assume yes
 }
 

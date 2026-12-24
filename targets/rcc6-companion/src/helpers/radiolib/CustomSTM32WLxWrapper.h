@@ -20,7 +20,7 @@ public:
     ((CustomSTM32WLx *)_radio)->setMaxPayloadMillis(pm.payloadMillis);
   }
 
-  bool isReceivingPacket() override { 
+  bool isReceivingPacket() override {
     return ((CustomSTM32WLx *)_radio)->isReceiving();
   }
   float getCurrentRSSI() override {

@@ -14,7 +14,7 @@ SensorManager sensors;
 
 bool radio_init() {
   rtc_clock.begin(Wire);
-  
+
   return radio.std_init(&SPI1);
 }
 
@@ -22,4 +22,3 @@ mesh::LocalIdentity radio_new_identity() {
   RadioNoiseListener rng(radio);
   return mesh::LocalIdentity(&rng);  // create new random identity
 }
-

@@ -29,8 +29,8 @@
 #define PIN_SERIAL2_TX          (17)             // P0.17
 
 // I2C pin definition
-#define HAS_WIRE                (1)     
-#define WIRE_INTERFACES_COUNT   (1)     
+#define HAS_WIRE                (1)
+#define WIRE_INTERFACES_COUNT   (1)
 
 #define PIN_WIRE_SDA            (21)             // P0.21
 #define PIN_WIRE_SCL            (16)             // P0.16
@@ -47,7 +47,7 @@
 // Builtin LEDs
 #define LED_BUILTIN             (-1)
 #define LED_RED                (32 + 5)            // P1.5
-#define LED_BLUE               (32 + 7)            // P1.7 
+#define LED_BLUE               (32 + 7)            // P1.7
 #define LED_PIN                 LED_BLUE
 #define P_LORA_TX_LED           LED_RED
 
@@ -60,15 +60,15 @@
 
 // LR1110
 #define LORA_DIO_1              (32 + 12)           // P1.12
-#define LORA_DIO_2              (32 + 10)           // P1.10 
+#define LORA_DIO_2              (32 + 10)           // P1.10
 #define LORA_NSS                (PIN_SPI_NSS)       // P1.13
-#define LORA_RESET              (32 + 11)           // P1.11 
+#define LORA_RESET              (32 + 11)           // P1.11
 #define LORA_BUSY               (32 + 10)           // P1.10
 #define LORA_SCLK               (PIN_SPI_SCK)       // P1.15
 #define LORA_MISO               (PIN_SPI_MISO)      // P0.29
 #define LORA_MOSI               (PIN_SPI_MOSI)      // P0.2
 #define LORA_CS                 PIN_SPI_NSS         // P1.13
- 
+
 #define LR11X0_DIO_AS_RF_SWITCH    true
 #define LR11X0_DIO3_TCXO_VOLTAGE   1.6
 

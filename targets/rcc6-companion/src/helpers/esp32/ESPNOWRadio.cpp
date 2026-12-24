@@ -46,7 +46,7 @@ void ESPNOWRadio::init() {
 
   is_send_complete = true;
 
-  // Add peer        
+  // Add peer
   if (esp_now_add_peer(&peerInfo) == ESP_OK) {
     ESPNOW_DEBUG_PRINTLN("init success");
   } else {
@@ -69,7 +69,7 @@ uint32_t ESPNOWRadio::intID() {
   uint32_t n, m;
   memcpy(&n, &mac[0], 4);
   memcpy(&m, &mac[4], 4);
-  
+
   return n + m;
 }
 

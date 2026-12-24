@@ -26,7 +26,7 @@ class CustomLR1110 : public LR1110 {
       }
       return len;
     }
-    
+
     float getFreqMHz() const { return freqMHz; }
 
     // Restores the LF clock configuration RadioLib's begin() installs. Arming
@@ -145,7 +145,7 @@ class CustomLR1110 : public LR1110 {
       _activityAt = 0; _headerSeen = false;
       return false;
     }
-    
+
     void setPreambleMillis(uint32_t preambleMillis) {
       _preambleMillis = preambleMillis;
       MESH_DEBUG_PRINTLN("Set _preambleMillis=%u", _preambleMillis);

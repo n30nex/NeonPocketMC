@@ -77,8 +77,8 @@ extern "C"
 /*
  * Buttons
  */
-#define PIN_BUTTON1             (9) 
-#define PIN_BUTTON2             (10) 
+#define PIN_BUTTON1             (9)
+#define PIN_BUTTON2             (10)
 #define PIN_USER_BTN            PIN_BUTTON1
 #define PIN_BACK_BTN            PIN_BUTTON2
 

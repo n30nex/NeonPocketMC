@@ -101,7 +101,7 @@ bool NRF52Board::checkBootVoltage(const PowerMgtConfig* config) {
 
   // Read boot voltage
   boot_voltage_mv = getBattMilliVolts();
-  
+
   if (config->voltage_bootlock == 0) return true;  // Protection disabled
 
   // Skip check if externally powered
@@ -256,7 +256,7 @@ void NRF52Board::sleep(uint32_t secs) {
   // Clear FPU interrupt flags to avoid insomnia
   // see errata 87 for details https://docs.nordicsemi.com/bundle/errata_nRF52840_Rev3/page/ERR/nRF52840/Rev3/latest/anomaly_840_87.html
   #if (__FPU_USED == 1)
-  __set_FPSCR(__get_FPSCR() & ~(0x0000009F)); 
+  __set_FPSCR(__get_FPSCR() & ~(0x0000009F));
   (void) __get_FPSCR();
   NVIC_ClearPendingIRQ(FPU_IRQn);
   #endif

@@ -31,7 +31,7 @@ public:
     virtual void setNextSleep() { _next_sleep = millis() + _wake_duration_secs * 1000UL; }
     virtual unsigned long getNextSleep() { return _next_sleep; }
     virtual unsigned long getLastValidTimeSync() { return _last_valid_time_sync; }
-    
+
     virtual long getLatitude() = 0;
     virtual long getLongitude() = 0;
     virtual long getAltitude() = 0;

@@ -275,7 +275,7 @@ void ConfigSerializer::def(const char* key, bool& value) {
     if (_context->keyMatch(_depth, key)) {
       value = strcmp(_context->getToken(), "true") == 0 || atoi(_context->getToken()) != 0;  // 'true' or a non-zero number
     }
-  }  
+  }
 }
 
 void ConfigSerializer::def(const char* key, double& value) {

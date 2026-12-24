@@ -23,7 +23,7 @@ public:
   }
 
   void reboot() override {
-    NVIC_SystemReset(); 
+    NVIC_SystemReset();
   }
 
   void powerOff() override {

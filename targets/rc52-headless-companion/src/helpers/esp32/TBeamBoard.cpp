@@ -13,7 +13,7 @@ static void setPmuFlag()
 }
 
 void TBeamBoard::begin() {
-    
+
     ESP32Board::begin();
 
 #ifdef TBEAM_SUPREME_SX1262
@@ -266,7 +266,7 @@ bool TBeamBoard::power_init()
 
       PMU->setPowerChannelVoltage(XPOWERS_ALDO3, 3300);     //Set up GPS power rail
       PMU->enablePowerOutput(XPOWERS_ALDO3);                //Enable GPS power rail
-  
+
     #endif
 
     PMU->disableIRQ(XPOWERS_AXP2101_ALL_IRQ);      //Disable all PMU interrupts
@@ -307,7 +307,7 @@ bool TBeamBoard::power_init()
 
 //   for(int i = 0; i<radioVersions; i++){
 //     switch(i){
-//       case 0: 
+//       case 0:
 //         CustomSX1262 radio = new Module(P_LORA_NSS, P_LORA_DIO_0, P_LORA_RESET, P_LORA_DIO_1, spi);
 //         int status = radio.begin(LORA_FREQ, LORA_BW, LORA_SF, LORA_CR, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, LORA_TX_POWER, 8);
 //         if (status != RADIOLIB_ERR_NONE) {
@@ -353,7 +353,7 @@ bool TBeamBoard::power_init()
 //   }
 
 
-  
+
 // }
 #pragma endregion
 

@@ -19,7 +19,7 @@ public:
     updatePreamble(sf);
   }
 
-  bool isReceivingPacket() override { 
+  bool isReceivingPacket() override {
     return ((CustomSX1276 *)_radio)->isReceiving();
   }
   float getCurrentRSSI() override {

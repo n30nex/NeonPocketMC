@@ -17,6 +17,5 @@ void initVariant()
 
     // set INPUT_PULLUP for user button
     pinMode(PIN_USER_BTN, INPUT_PULLUP);
-    
-}
 
+}

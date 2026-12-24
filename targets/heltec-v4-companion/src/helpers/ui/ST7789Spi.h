@@ -129,7 +129,7 @@ class ST7789Spi : public OLEDDisplay {
       //pinMode(_ledA, OUTPUT);
       if (_cs != (uint8_t) -1) {
         pinMode(_cs, OUTPUT);
-      }  
+      }
       pinMode(_rst, OUTPUT);
 
 #ifdef ESP_PLATFORM
@@ -160,7 +160,7 @@ class ST7789Spi : public OLEDDisplay {
        uint16_t maxBoundX = 0;
 
        uint16_t x, y;
-        
+
        // Calculate the Y bounding box of changes
        // and copy buffer[pos] to buffer_back[pos];
        for (y = 0; y < _buffheight; y++) {
@@ -247,14 +247,14 @@ class ST7789Spi : public OLEDDisplay {
 	WriteData(madctl);
 	delay(10);
   }
-  
+
  virtual void flipScreenVertically() {
 	uint8_t madctl = ST77XX_MADCTL_RGB|ST77XX_MADCTL_MV|ST77XX_MADCTL_MY;
 	sendCommand(ST77XX_MADCTL);
 	WriteData(madctl);
 	delay(10);
   }
-  
+
  virtual void mirrorScreen() {
 	uint8_t madctl = ST77XX_MADCTL_RGB|ST77XX_MADCTL_MV|ST77XX_MADCTL_MX|ST77XX_MADCTL_MY;
 	sendCommand(ST77XX_MADCTL);
@@ -271,14 +271,14 @@ class ST7789Spi : public OLEDDisplay {
     WriteData(madctl);
     delay(10);
     }
-  
+
 
   void setRGB(uint16_t c)
   {
 
     this->_RGB=0x00|c>>8|c<<8&0xFF00;
   }
-  
+
   void displayOn(void) {
   //sendCommand(DISPLAYON);
   }
@@ -286,11 +286,11 @@ class ST7789Spi : public OLEDDisplay {
   void displayOff(void) {
   //sendCommand(DISPLAYOFF);
   }
-  
+
   void drawBitmap(int16_t xMove, int16_t yMove, int16_t width, int16_t height, const uint8_t *xbm) {
     int16_t widthInXbm = (width + 7) / 8;
     uint8_t data = 0;
-  
+
     for(int16_t y = 0; y < height; y++) {
       for(int16_t x = 0; x < width; x++ ) {
         if (x & 7) {
@@ -305,7 +305,7 @@ class ST7789Spi : public OLEDDisplay {
       }
     }
   }
-  
+
 
 //#define ST77XX_MADCTL_MY 0x80
 //#define ST77XX_MADCTL_MX 0x40
@@ -322,35 +322,35 @@ class ST7789Spi : public OLEDDisplay {
         delay(10);
 
         sendCommand(ST77XX_COLMOD); //  3: Set color mode, 16-bit color
-        WriteData(0x55); 
+        WriteData(0x55);
         delay(10);
-        
+
         // Initialize with landscape orientation rotated 180 degrees
         uint8_t madctl = ST77XX_MADCTL_RGB | ST77XX_MADCTL_MV | ST77XX_MADCTL_MX;
         sendCommand(ST77XX_MADCTL); //  4: Mem access ctrl (directions)
         WriteData(madctl);
         delay(10);
-        
+
         // Set column address range for landscape orientation (240 pixels wide)
         sendCommand(ST77XX_CASET); //   5: Column addr set
-        WriteData(0x00); 
+        WriteData(0x00);
         WriteData(0x00);         //    XSTART = 0
-        WriteData(0x00); 
+        WriteData(0x00);
         WriteData(240);          //     XEND = 240
-        
+
         // Set row address range for landscape orientation (135 pixels tall)
         sendCommand(ST77XX_RASET); //   6: Row addr set
-        WriteData(0x00); 
+        WriteData(0x00);
         WriteData(0x00);         //    YSTART = 0
         WriteData(0x00);
         WriteData(135);          //    YEND = 135
-        
+
         sendCommand(ST77XX_SLPOUT); //  7: hack
         delay(10);
-        
+
         sendCommand(ST77XX_NORON); //  8: Normal display on, no args, w/delay
         delay(10);
-        
+
         sendCommand(ST77XX_DISPON); //  9: Main screen turn on, no args, delay
         delay(10);
 
@@ -368,7 +368,7 @@ class ST7789Spi : public OLEDDisplay {
    void setAddrWindow(uint16_t x, uint16_t y, uint16_t w, uint16_t h) {
     x += (320-displayWidth)/2;
     y += (240-displayHeight)/2;
-    
+
     uint32_t xa = ((uint32_t)x << 16) | (x + w - 1);
     uint32_t ya = ((uint32_t)y << 16) | (y + h - 1);
 
@@ -398,7 +398,7 @@ class ST7789Spi : public OLEDDisplay {
       set_CS(HIGH);
       digitalWrite(_dc, HIGH);
     }
-    
+
     inline void WriteData(uint8_t data) __attribute__((always_inline)){
         digitalWrite(_cs, LOW);
         _spi->beginTransaction(_spiSettings);
@@ -456,7 +456,7 @@ class ST7789Spi : public OLEDDisplay {
       _buffheight++;
     this->displayBufferSize = displayWidth * _buffheight ;
   }
-  
+
 
 
 };

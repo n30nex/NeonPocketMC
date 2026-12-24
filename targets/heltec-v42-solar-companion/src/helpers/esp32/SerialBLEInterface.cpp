@@ -140,7 +140,7 @@ void SerialBLEInterface::clearBuffers() {
   send_queue_len = 0;
 }
 
-void SerialBLEInterface::enable() { 
+void SerialBLEInterface::enable() {
   if (_isEnabled) return;
 
   _isEnabled = true;

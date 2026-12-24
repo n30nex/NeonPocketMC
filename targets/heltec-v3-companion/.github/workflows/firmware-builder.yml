@@ -29,10 +29,10 @@ jobs:
         run: |
           # get list of firmwares to build
           TARGET_LIST=$(/usr/bin/env bash build.sh get-${{ inputs.firmware_type }}-firmwares-to-build)
-          
+
           # convert targets separated by new line into a json array string
           JSON_ARRAY=$(echo "$TARGET_LIST" | jq -R -s -c 'split("\n") | map(select(length > 0))')
-          
+
           # use json array as targets result
           echo "targets=$JSON_ARRAY" >> $GITHUB_OUTPUT
 

@@ -7,9 +7,9 @@
  #pragma once
 
  #include "WVariant.h"
- 
+
  ////////////////////////////////////////////////////////////////////////////////
- // Low frequency clock source 
+ // Low frequency clock source
 
 #define VARIANT_MCK       (64000000ul)
 
@@ -78,5 +78,3 @@
 
 #define PIN_BUTTON1          (6)
 #define BUTTON_PIN           PIN_BUTTON1
-
-

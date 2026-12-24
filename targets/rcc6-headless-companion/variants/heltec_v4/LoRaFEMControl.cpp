@@ -71,7 +71,7 @@ void LoRaFEMControl::setRxModeEnable(void)
 {
     if(fem_type==GC1109_PA) {
         digitalWrite(P_LORA_GC1109_PA_EN, HIGH);  // CSD=1: Chip enabled
-        digitalWrite(P_LORA_GC1109_PA_TX_EN, LOW); 
+        digitalWrite(P_LORA_GC1109_PA_TX_EN, LOW);
     } else if(fem_type==KCT8103L_PA) {
         digitalWrite(P_LORA_KCT8103L_PA_CSD, HIGH);
         if(lna_enabled) {

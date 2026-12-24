@@ -37,7 +37,7 @@ public:
     size_t print(unsigned long v, int r) override { if (v == TEST_INT) return Print::print(TEST_INT_S); return 0; }
     size_t print(long long v, int r) override { if (v == TEST_INT) return Print::print(TEST_INT_S); return 0; }
     size_t print(unsigned long long v, int r) override { if (v == TEST_INT) return Print::print(TEST_INT_S); return 0; }
-    size_t print(double v, int p = 2) override { 
+    size_t print(double v, int p = 2) override {
         if (p == 6) return Print::print(TEST_DOUBLE_S);
         if (p == 4) return Print::print(TEST_FLOAT_S);
         return 0;

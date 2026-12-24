@@ -317,7 +317,7 @@ size_t RegionMap::exportTo(char *dest, size_t max_len) const {
 
 int RegionMap::exportNamesTo(char *dest, int max_len, uint8_t mask, bool invert) {
   char *dp = dest;
-  
+
   // Check wildcard region
   bool wildcard_matches = invert ? (wildcard.flags & mask) : !(wildcard.flags & mask);
   if (wildcard_matches) {
@@ -327,10 +327,10 @@ int RegionMap::exportNamesTo(char *dest, int max_len, uint8_t mask, bool invert)
 
     for (int i = 0; i < num_regions; i++) {
     auto region = &regions[i];
-    
+
     // Check if region matches the filter criteria
     bool region_matches = invert ? (region->flags & mask) : !(region->flags & mask);
-    
+
     if (region_matches) {
       int len = strlen(skip_hash(region->name));
       if ((dp - dest) + len + 2 < max_len) {   // only append if name will fit

@@ -88,4 +88,3 @@ static inline bool mqttBuildPublicationTopic(MQTTTopicRouteStyle style, int type
       return false;
   }
 }
-

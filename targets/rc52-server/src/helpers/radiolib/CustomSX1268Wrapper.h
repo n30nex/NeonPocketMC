@@ -23,7 +23,7 @@ public:
     ((CustomSX1268 *)_radio)->setMaxPayloadMillis(pm.payloadMillis);
   }
 
-  bool isReceivingPacket() override { 
+  bool isReceivingPacket() override {
     return ((CustomSX1268 *)_radio)->isReceiving();
   }
   float getCurrentRSSI() override {

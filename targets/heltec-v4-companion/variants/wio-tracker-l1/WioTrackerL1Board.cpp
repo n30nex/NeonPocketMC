@@ -15,7 +15,7 @@ void WioTrackerL1Board::begin() {
   pinMode(PIN_BUTTON4, INPUT_PULLUP);
   pinMode(PIN_BUTTON5, INPUT_PULLUP);
   pinMode(PIN_BUTTON6, INPUT_PULLUP);
-  
+
 
   #if defined(PIN_WIRE_SDA) && defined(PIN_WIRE_SCL)
     Wire.setPins(PIN_WIRE_SDA, PIN_WIRE_SCL);

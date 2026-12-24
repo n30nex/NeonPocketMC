@@ -29,7 +29,7 @@ void TechoCardBoard::begin() {
         Led[i]->setPixelColor(0, Led[i]->Color(0, 0, 0));
         Led[i]->show();
     }
-    
+
     // put IMU20948 to sleep
     // see https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000189-icm-20948-v1.5.pdf
     Wire.beginTransmission(0x68);
@@ -44,7 +44,7 @@ uint16_t TechoCardBoard::getBattMilliVolts() {
 
   analogReference(AR_INTERNAL_3_0);
   analogReadResolution(12);
-  
+
   digitalWrite(PIN_BAT_CTL, HIGH); // enable vbat vdiv
   delay(10);
 

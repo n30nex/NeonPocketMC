@@ -25,7 +25,7 @@ class CustomLR1110 : public LR1110 {
       }
       return len;
     }
-    
+
     float getFreqMHz() const { return freqMHz; }
 
     int16_t setRxBoostedGainMode(bool en) {
@@ -81,7 +81,7 @@ class CustomLR1110 : public LR1110 {
       _activityAt = 0; _headerSeen = false;
       return false;
     }
-    
+
     void setPreambleMillis(uint32_t preambleMillis) {
       _preambleMillis = preambleMillis;
       MESH_DEBUG_PRINTLN("Set _preambleMillis=%u", _preambleMillis);

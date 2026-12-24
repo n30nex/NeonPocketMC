@@ -74,7 +74,7 @@ void initVariant() {
     // set LED pin as output and set it low
     pinMode(PIN_LED, OUTPUT);
     digitalWrite(PIN_LED, LOW);
-    
+
     // set buzzer pin as output and set it low
     pinMode(12, OUTPUT);
     digitalWrite(12, LOW);

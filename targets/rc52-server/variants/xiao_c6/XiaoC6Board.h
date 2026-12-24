@@ -24,5 +24,3 @@ public:
     return "Xiao C6";
   }
 };
-
-

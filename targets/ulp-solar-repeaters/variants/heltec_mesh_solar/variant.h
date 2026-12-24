@@ -41,10 +41,10 @@
 // I2C pin definition
 #define WIRE_INTERFACES_COUNT 	(2)
 
-#define PIN_WIRE_SDA            (6) 
+#define PIN_WIRE_SDA            (6)
 #define PIN_WIRE_SCL            (26)
 
-#define PIN_WIRE1_SDA           (30) 
+#define PIN_WIRE1_SDA           (30)
 #define PIN_WIRE1_SCL           (5)
 
 ////////////////////////////////////////////////////////////////////////////////

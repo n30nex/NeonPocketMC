@@ -13,7 +13,7 @@ class Heltec_CT62_Board : public ESP32Board {
 public:
   void begin() {
     ESP32Board::begin();
-#if defined(PIN_BOARD_RELAY_CH1) && defined(PIN_BOARD_RELAY_CH2) 
+#if defined(PIN_BOARD_RELAY_CH1) && defined(PIN_BOARD_RELAY_CH2)
     pinMode(PIN_BOARD_RELAY_CH1, OUTPUT);
     pinMode(PIN_BOARD_RELAY_CH2, OUTPUT);
 #endif
@@ -29,7 +29,7 @@ public:
 #endif
   }
   void setGpio(uint32_t values) override {
-#if defined(PIN_BOARD_RELAY_CH1) && defined(PIN_BOARD_RELAY_CH2) 
+#if defined(PIN_BOARD_RELAY_CH1) && defined(PIN_BOARD_RELAY_CH2)
     gpio_state = values;
     digitalWrite(PIN_BOARD_RELAY_CH1, values & 2);
     digitalWrite(PIN_BOARD_RELAY_CH2, values & 4);

@@ -142,4 +142,3 @@ static const uint8_t A7  = SENSOR_AIN_7;
 #define PIN_GPS_RX              (-1)
 #define GPS_EN                  (-1)
 #define GPS_RESET               (-1)
-

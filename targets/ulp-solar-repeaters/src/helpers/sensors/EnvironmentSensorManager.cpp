@@ -966,7 +966,7 @@ void EnvironmentSensorManager::loop() {
         start_gps();
       } else if (!gps_wake && _location->waitingTimeSync()) { // On for "gps sync"
         POWERSAVING_DEBUG_PRINTLN("CLI gps sync. Wakeup");
-        
+
         start_gps();
       }
     }

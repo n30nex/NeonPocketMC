@@ -40,7 +40,7 @@
   //I2C Wire1 addresses
   #define I2C_RTC_ADD  0x51  //RTC I2C address on Wire1
   #define I2C_PMU_ADD  0x34  //AXP2101 I2C address on Wire1
-  
+
   #define PMU_WIRE_PORT  Wire1
   #define RTC_WIRE_PORT  Wire1
 #endif
@@ -77,7 +77,7 @@
 #endif
 
 // enum RadioType {
-//   SX1262, 
+//   SX1262,
 //   SX1276
 // };
 

@@ -1,4 +1,4 @@
-/* 
+/*
  * The MIT License (MIT)
  *
  * Copyright (c) 2019 Ha Thach for Adafruit Industries
@@ -417,4 +417,3 @@ void File::rewindDirectory (void)
   }
   _fs->_unlockFS();
 }
-

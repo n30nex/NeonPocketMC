@@ -688,7 +688,7 @@ uint16_t OLEDDisplay::drawStringMaxWidth(int16_t xMove, int16_t yMove, uint16_t 
       drawStringResult = drawStringInternal(xMove, yMove + (lineNumber++) * lineHeight , &text[lastDrawnPos], i - lastDrawnPos, strWidth, true);
       if (firstLineChars == 0)
         firstLineChars = i;
-        
+
       lastDrawnPos = i + 1;
       strWidth = 0;
       if (drawStringResult == 0) // we are past the display already?
@@ -1006,7 +1006,7 @@ void OLEDDisplay::setGeometry(OLEDDISPLAY_GEOMETRY g, uint16_t width, uint16_t h
 
 void OLEDDisplay::sendInitCommands(void) {
   if (geometry == GEOMETRY_RAWMODE)
-  	return;
+        return;
   sendCommand(DISPLAYOFF);
   sendCommand(SETDISPLAYCLOCKDIV);
   sendCommand(0xF0); // Increase speed of the display max ~96Hz

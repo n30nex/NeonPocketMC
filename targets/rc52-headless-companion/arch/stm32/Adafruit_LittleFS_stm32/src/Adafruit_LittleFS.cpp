@@ -32,7 +32,7 @@ using namespace Adafruit_LittleFS_Namespace;
 
 #define memclr(buffer, size) memset(buffer, 0, size)
 #define varclr(_var) memclr(_var, sizeof(*(_var)))
- 
+
 //--------------------------------------------------------------------+
 // Implementation
 //--------------------------------------------------------------------+

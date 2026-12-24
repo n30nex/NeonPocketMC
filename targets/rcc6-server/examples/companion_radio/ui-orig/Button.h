@@ -25,10 +25,10 @@ public:
 
     Button(uint8_t pin, bool activeState = LOW);
     Button(uint8_t pin, bool activeState, bool isAnalog, uint16_t analogThreshold = 20);
-    
+
     void begin();
     void update();
-    
+
     // Set callbacks for different events
     void onShortPress(EventCallback callback) { _onShortPress = callback; }
     void onDoublePress(EventCallback callback) { _onDoublePress = callback; }
@@ -36,7 +36,7 @@ public:
     void onQuadruplePress(EventCallback callback) { _onQuadruplePress = callback; }
     void onLongPress(EventCallback callback) { _onLongPress = callback; }
     void onAnyPress(EventCallback callback) { _onAnyPress = callback; }
-    
+
     // State getters
     bool isPressed() const { return _currentState; }
     EventType getLastEvent() const { return _lastEvent; }
@@ -53,19 +53,19 @@ private:
     bool _activeState;
     bool _isAnalog;
     uint16_t _analogThreshold;
-    
+
     State _state = IDLE;
     bool _currentState;
     bool _lastState;
-    
+
     uint32_t _stateChangeTime = 0;
     uint32_t _pressTime = 0;
     uint32_t _releaseTime = 0;
     uint32_t _lastReadTime = 0;
-    
+
     uint8_t _clickCount = 0;
     EventType _lastEvent = NONE;
-    
+
     // Callbacks
     EventCallback _onShortPress = nullptr;
     EventCallback _onDoublePress = nullptr;
@@ -73,7 +73,7 @@ private:
     EventCallback _onQuadruplePress = nullptr;
     EventCallback _onLongPress = nullptr;
     EventCallback _onAnyPress = nullptr;
-    
+
     bool readButton();
     void handleStateChange();
     void triggerEvent(EventType event);

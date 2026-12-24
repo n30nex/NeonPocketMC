@@ -133,7 +133,7 @@ extern "C"
 /* SPI Interfaces */
 // unused pins - define anyways
 #define SPI_INTERFACES_COUNT 1
-#define PIN_SPI_MOSI  (9) // P0.09 (13) NC  
+#define PIN_SPI_MOSI  (9) // P0.09 (13) NC
 #define PIN_SPI_MISO (10) // P0.10 (12) NC
 #define PIN_SPI_SCK  (21) // P0.21 (11) NC
 

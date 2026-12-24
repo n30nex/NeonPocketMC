@@ -87,7 +87,7 @@ public:
         return iface.instance->isEnabled();
       }
     }
-    return false; 
+    return false;
   }
 
   // enable all interfaces
@@ -110,8 +110,8 @@ public:
     }
   }
 
-  bool isEnabled() const override { 
-    return _enabled; 
+  bool isEnabled() const override {
+    return _enabled;
   }
 
   bool isConnected() const override {
@@ -119,7 +119,7 @@ public:
     if(!_enabled){
       return false;
     }
-    
+
     // check if any interface is connected
     for(auto iface : _interfaces){
       if(iface.instance && iface.instance->isConnected()) {
@@ -191,7 +191,7 @@ public:
     }
 
     // report success if all writes completed successfully
-    return allSuccessful ? len : 0; 
+    return allSuccessful ? len : 0;
   }
 
   size_t checkRecvFrame(uint8_t dest[]) override {
@@ -205,7 +205,7 @@ public:
       if(iface.instance && iface.instance->isEnabled()){
         size_t frameSize = iface.instance->checkRecvFrame(dest);
         if(frameSize > 0){
-          return frameSize; 
+          return frameSize;
         }
       }
     }
