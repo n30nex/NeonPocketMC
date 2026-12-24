@@ -17,14 +17,21 @@ jobs:
       - name: Check recursive checkout and the exact RCC6 release pin
         run: |
           path=firmware/rcc6-mqtt-repeater
+          pin=$(git rev-parse "HEAD:$path")
+          # Keep the historical nested link outside actions/checkout's recursive cleanup.
+          git clone --quiet --no-checkout . "$RUNNER_TEMP/rcc6-check"
+          cd "$RUNNER_TEMP/rcc6-check"
+          git checkout HEAD -- .gitmodules "$path"
           git submodule update --init --recursive --depth 1 -- "$path"
           test ! -e "$path/.git"
           git submodule update --init --checkout --depth 1 -- "$path"
-          test "$(git -C "$path" rev-parse HEAD)" = "$(git rev-parse "HEAD:$path")"
+          test "$(git -C "$path" rev-parse HEAD)" = "$pin"
       - name: Check out the other RadioCore and Solar BLE source pins
         run: |
           git submodule sync -- firmware/rc52-companion firmware/rc52-headless-companion firmware/rc52-repeater firmware/rcc6-companion firmware/heltec-v42-solar-companion
           git submodule update --init --depth 1 -- firmware/rc52-companion firmware/rc52-headless-companion firmware/rc52-repeater firmware/rcc6-companion firmware/heltec-v42-solar-companion
+      - name: Check that the runner can traverse all initialized submodules
+        run: git submodule foreach --recursive true
       - name: Validate catalog and submodule pins
         run: python scripts/verify_catalog.py
       - name: Validate development targets and run source checks
