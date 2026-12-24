@@ -1,0 +1,141 @@
+name: RCC6 Headless Companion Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify checkout
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+
+      - name: Set up build environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Verify headless target contract
+        run: python scripts/verify_rcc6_headless.py
+
+      - name: Run upstream unit tests
+        run: pio test -e native -e native_kiss_modem -vv
+
+  webui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/companion_radio/webui
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify checkout
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+
+      - name: Build and verify embedded WebUI
+        run: |
+          npm ci
+          npm test
+          git diff --exit-code -- .
+
+  firmware:
+    needs: [tests, webui]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - heltec_rcc6_headless_companion_ble
+          - heltec_rcc6_headless_companion_usb
+          - heltec_rcc6_headless_companion_web
+          - heltec_rcc6_ultimate_companion_ble
+
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify checkout
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+
+      - name: Set up build environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Build ${{ matrix.environment }}
+        env:
+          ULTIMATE_BUILD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          pio run -e ${{ matrix.environment }}
+          out=".pio/build/${{ matrix.environment }}"
+          python tools/merge_rcc6_image.py \
+            --bootloader "$out/bootloader.bin" \
+            --partitions "$out/partitions.bin" \
+            --app "$out/firmware.bin" \
+            --output "$out/firmware-merged.bin"
+
+      - name: Verify and hash images
+        shell: bash
+        run: |
+          out=".pio/build/${{ matrix.environment }}"
+          test -s "$out/firmware.bin"
+          test -s "$out/firmware-merged.bin"
+          python - "$out/firmware.bin" <<'PY'
+          import pathlib, sys
+          image = pathlib.Path(sys.argv[1]).read_bytes()
+          assert len(image) > 4 and image[0] == 0xE9, "not an ESP application image"
+          assert image[2] == 0x02, "RCC6 application image is not DIO"
+          PY
+          sha256sum "$out/firmware.bin" "$out/firmware-merged.bin" > "$out/SHA256SUMS"
+
+      - name: Verify headless artifact markers
+        if: startsWith(matrix.environment, 'heltec_rcc6_headless_')
+        shell: bash
+        run: |
+          out=".pio/build/${{ matrix.environment }}"
+          grep -aFq 'NeonPocketMC RCC6 Headless 1.0.0-rc.5 mode=' "$out/firmware.bin"
+
+      - name: Upload exact firmware candidate
+        if: startsWith(matrix.environment, 'heltec_rcc6_headless_')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.environment }}-${{ github.event.pull_request.head.sha || github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            .pio/build/${{ matrix.environment }}/firmware.bin
+            .pio/build/${{ matrix.environment }}/firmware-merged.bin
+            .pio/build/${{ matrix.environment }}/firmware.elf
+            .pio/build/${{ matrix.environment }}/bootloader.bin
+            .pio/build/${{ matrix.environment }}/partitions.bin
+            .pio/build/${{ matrix.environment }}/SHA256SUMS
+
+  required-firmware:
+    name: required-firmware
+    if: ${{ always() }}
+    needs: firmware
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every firmware image
+        env:
+          FIRMWARE_RESULT: ${{ needs.firmware.result }}
+        run: test "$FIRMWARE_RESULT" = success
