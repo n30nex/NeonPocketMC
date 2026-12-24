@@ -10,6 +10,8 @@
 [submodule "firmware/rcc6-mqtt-repeater"]
 	path = firmware/rcc6-mqtt-repeater
 	url = https://github.com/n30nex/NeonPocketMC-RCC6-Repeater.git
+	# This release has an unconfigured .meshlog-review gitlink. Fetch it explicitly without recursion.
+	update = none
 [submodule "firmware/heltec-v3-companion"]
 	path = firmware/heltec-v3-companion
 	url = https://github.com/n30nex/NeonPocketMC-Heltec-V3.git

@@ -215,17 +215,14 @@ firmware/
   deskos-meshcore/
 ```
 
-Clone the exact suite source with:
-
-```bash
-git clone --recurse-submodules https://github.com/n30nex/NeonPocketMC.git
-```
-
-If already cloned:
+To inspect all published snapshots, run the following from the suite root after a plain clone.
 
 ```bash
 git submodule update --init --recursive
+git submodule update --init --checkout -- firmware/rcc6-mqtt-repeater
 ```
+
+Recursive clones skip the RCC6 MQTT repeater snapshot because that historical commit contains a nested `.meshlog-review` Git link with no URL. The second command fetches the exact pinned commit without following that link. For development, use [targets/rcc6-server](targets/rcc6-server/).
 
 ## Important hardware notes
 
