@@ -6,7 +6,7 @@
 
 <p align="center"><strong>One bright interface for pocket-sized MeshCore radios.</strong></p>
 
-One release catalog for the NeonPocketMC firmware family. This repository pins the exact released source for every supported RadioCore build and links to each product-owned download.
+Develop the NeonPocketMC firmware family in [targets/](targets/). For installation, use the [current builds](#current-builds) and their exact published source pins in [catalog.json](catalog.json).
 
 > **Choose by exact hardware and role. There is no universal image. Never cross-flash D1L, RC52, RCC6, Heltec V3, or Heltec V4 firmware.** Attach a suitable LoRa antenna before transmitting.
 
@@ -196,7 +196,9 @@ Exact install filenames, sizes, SHA-256 values, release links, and source commit
 
 ## Source layout
 
-The firmware histories and separate release candidates remain pinned independently because they target different chips, bootloaders, transports, displays, and deployment roles. This repository indexes them as Git submodules:
+A plain clone contains ten editable PlatformIO projects in [targets/](targets/), one per product ID. Choose the directory for your hardware and role. The [target guide](targets/README.md) lists the source revisions, test commands and release boundaries.
+
+The `firmware/` submodules below preserve the exact published snapshots, including DeskOS. They can be older than the development projects. Initialize these only when you need to inspect release source.
 
 ```text
 firmware/
@@ -241,6 +243,6 @@ Room Server profiles, animated companion startup, RCC6 Diagnostics, and one-butt
 
 ## Verification
 
-[`scripts/verify_catalog.py`](scripts/verify_catalog.py) confirms each Git submodule pin, release URL, digest, and catalog invariant. Product repositories retain their own exact-target build workflows and hardware-specific release evidence.
+Run [`python scripts/verify_targets.py`](scripts/verify_targets.py) to check the development projects and [`python scripts/verify_catalog.py`](scripts/verify_catalog.py) to check the release pins and catalog metadata. The [release rehearsal](docs/RELEASES.md) builds unsigned candidates from this repository. Public downloads and RCC6 production signing remain in their original repositories.
 
-Root documentation and catalog code are MIT licensed. Each of the ten firmware submodules retains its own upstream and third-party licenses.
+Root documentation and catalog code are MIT licensed. The target directories and release submodules retain their own upstream and third-party licenses.

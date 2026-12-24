@@ -1,0 +1,73 @@
+{
+  "heltec-v3-companion": {
+    "heltec_v3_neonpocket_companion_ble": "heltec-v3/ble-companion-oled",
+    "heltec_v3_neonpocket_companion_usb": "heltec-v3/usb-companion-oled",
+    "heltec_v3_ultimate_companion_ble": "heltec-v3/ultimate-ble-companion-oled",
+    "heltec_v3_ultimate_companion_web": "heltec-v3/ultimate-web-companion-oled",
+    "heltec_v3_ultimate_repeater_web": "heltec-v3/ultimate-repeater-web-oled"
+  },
+  "heltec-v4-companion": {
+    "heltec_v4_neonpocket_companion_ble": "heltec-v4/ble-companion-oled",
+    "heltec_v4_neonpocket_companion_usb": "heltec-v4/usb-companion-oled",
+    "heltec_v4_ultimate_companion_ble": "heltec-v4/ultimate-ble-companion-oled",
+    "heltec_v4_ultimate_companion_web": "heltec-v4/ultimate-web-companion-oled",
+    "heltec_v4_ultimate_repeater_web": "heltec-v4/ultimate-repeater-web-oled"
+  },
+  "heltec-v42-solar-companion": {
+    "heltec_v4_solar_companion_ble": "heltec-v4/solar-ble-companion",
+    "heltec_v4_companion_radio_ble": null,
+    "heltec_v4_neonpocket_companion_ble": null,
+    "heltec_v4_neonpocket_companion_usb": null,
+    "heltec_v4_ultimate_companion_ble": null,
+    "heltec_v4_ultimate_companion_web": null,
+    "heltec_v4_ultimate_repeater_web": null
+  },
+  "rc52-companion": {
+    "heltec_rc52_companion_radio_ble": "rc52-companion/ble-companion-tft",
+    "heltec_rc52_companion_radio_usb": "rc52-companion/usb-companion-tft",
+    "Heltec_t114_companion_radio_ble": null
+  },
+  "rc52-headless-companion": {
+    "heltec_rc52_headless_companion_radio_ble": "rc52-headless-companion/ble-companion-headless",
+    "heltec_rc52_companion_radio_ble": null,
+    "Heltec_t114_companion_radio_ble": null
+  },
+  "rc52-server": {
+    "heltec_rc52_repeater": "rc52-server/repeater-headless",
+    "Heltec_t114_without_display_repeater": null,
+    "heltec_rc52_room_server_headless": "rc52-server/room-server-headless",
+    "heltec_rc52_room_server_tft": "rc52-server/room-server-tft"
+  },
+  "rcc6-companion": {
+    "heltec_rcc6_companion_radio_ble": null,
+    "heltec_rcc6_companion_radio_web_ap": null,
+    "heltec_rcc6_ultimate_companion_ble": "rcc6-companion/ble-companion-tft",
+    "heltec_rcc6_ultimate_companion_usb": "rcc6-companion/usb-companion-tft",
+    "heltec_rcc6_ultimate_companion_web": "rcc6-companion/web-ap-companion-tft"
+  },
+  "rcc6-headless-companion": {
+    "heltec_rcc6_headless_companion_ble": "rcc6-headless-companion/ble-companion-headless",
+    "heltec_rcc6_headless_companion_usb": "rcc6-headless-companion/usb-companion-headless",
+    "heltec_rcc6_headless_companion_web": "rcc6-headless-companion/web-ap-companion-headless",
+    "heltec_rcc6_ultimate_companion_ble": null
+  },
+  "rcc6-server": {
+    "heltec_rcc6_room_server_minimal_headless": "rcc6-server/room-server-minimal-headless",
+    "heltec_rcc6_room_server_minimal_tft": "rcc6-server/room-server-minimal-tft",
+    "heltec_rcc6_room_server_full_headless": "rcc6-server/room-server-full-headless",
+    "heltec_rcc6_room_server_full_tft": "rcc6-server/room-server-full-tft-experimental",
+    "heltec_rcc6_repeater_observer_mqtt": "rcc6-server/mqtt-observer-repeater"
+  },
+  "ulp-solar-repeaters": {
+    "neonpocket_ulp_heltec_v3": "heltec-v3/ulp-solar-repeater-oled",
+    "neonpocket_ulp_heltec_v4": "heltec-v4/ulp-solar-repeater-oled",
+    "neonpocket_ulp_rak4631": "rak4631-ulp/ulp-solar-repeater",
+    "neonpocket_ulp_rak3401_1w": "rak3401-1w-ulp/ulp-solar-repeater",
+    "neonpocket_ulp_xiao_esp32s3": "xiao-esp32s3-ulp/ulp-solar-repeater",
+    "neonpocket_ulp_xiao_nrf52840": "xiao-nrf52840-ulp/ulp-solar-repeater",
+    "neonpocket_ulp_rcc6_headless": "rcc6-server/ulp-solar-repeater-headless",
+    "neonpocket_ulp_rcc6_tft": "rcc6-server/ulp-solar-repeater-tft",
+    "neonpocket_ulp_rc52_headless": "rc52-server/ulp-solar-repeater-headless",
+    "neonpocket_ulp_rc52_tft": "rc52-server/ulp-solar-repeater-tft"
+  }
+}

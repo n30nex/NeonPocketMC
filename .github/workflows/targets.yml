@@ -1,0 +1,61 @@
+name: Firmware host tests
+
+on:
+  pull_request:
+    paths:
+      - 'targets/**'
+      - '.github/workflows/targets.yml'
+      - 'scripts/verify_targets.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - heltec-v3-companion
+          - heltec-v4-companion
+          - heltec-v42-solar-companion
+          - rc52-companion
+          - rc52-headless-companion
+          - rc52-server
+          - rcc6-companion
+          - rcc6-headless-companion
+          - rcc6-server
+          - ulp-solar-repeaters
+    defaults:
+      run:
+        working-directory: targets/${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate PlatformIO configuration and run host tests
+        shell: bash
+        run: |
+          python -m pip install platformio
+          pio project config --json-output > /dev/null
+          case "${{ matrix.target }}" in
+            heltec-*|rcc6-server) pio test -e native ;;
+            *) pio test -e native -e native_kiss_modem ;;
+          esac
+      - uses: actions/setup-node@v4
+        if: startsWith(matrix.target, 'heltec-') || startsWith(matrix.target, 'rcc6-') && endsWith(matrix.target, '-companion')
+        with:
+          node-version: '22'
+      - name: Check embedded WebUI
+        if: startsWith(matrix.target, 'heltec-') || startsWith(matrix.target, 'rcc6-') && endsWith(matrix.target, '-companion')
+        working-directory: targets/${{ matrix.target }}/examples/companion_radio/webui
+        run: |
+          npm ci
+          npm test
+          git diff --exit-code -- .
