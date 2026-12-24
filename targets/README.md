@@ -14,7 +14,7 @@ pio test -e native
 pio run -e heltec_v3_neonpocket_companion_ble
 ```
 
-The [host workflow](../.github/workflows/targets.yml) runs PlatformIO tests and checks embedded web assets for the products that use them. The nested `.github/workflows/` files document each product's original build steps. GitHub runs the workflows in the suite root. For V4.2 solar, follow the [pinned power-saving core setup](heltec-v42-solar-companion/.github/workflows/neonpocket-build.yml) before building.
+The [host workflow](../.github/workflows/targets.yml) runs PlatformIO tests and checks embedded web assets. The [release rehearsal](../.github/workflows/firmware.yml) builds the board images and validates their packages against the flasher. The nested workflows document the original product recipes. GitHub runs the workflows in the suite root. For V4.2 solar, the suite build script fetches and checks the pinned power-saving core.
 
 ## Import revisions
 
@@ -41,4 +41,4 @@ For a byte-for-byte comparison, use the [original import](https://github.com/n30
 
 The three RC52 projects and the RCC6 server include changes newer than their catalog pins. For a released build, use its `submodule` path and `commit` in [catalog.json](../catalog.json). Existing release links, installers and checksums still resolve through their original repositories.
 
-Before retiring a source repository, reconcile pending changes, run its board builds and packaging checks from the suite, and validate the resulting files and checksums in the flasher. Keep signing in its existing release environment until an explicit migration. Retain existing download URLs and the original repositories for historical source pins.
+Follow the [release rehearsal guide](../docs/RELEASES.md) before promotion. Keep the original repositories available for signing, existing downloads, pending work and historical source pins.

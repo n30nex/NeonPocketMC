@@ -243,6 +243,6 @@ Room Server profiles, animated companion startup, RCC6 Diagnostics, and one-butt
 
 ## Verification
 
-Run [`python scripts/verify_targets.py`](scripts/verify_targets.py) to check the development projects and [`python scripts/verify_catalog.py`](scripts/verify_catalog.py) to check the release pins and catalog metadata. Product repositories retain their own exact-target build workflows and hardware-specific release evidence.
+Run [`python scripts/verify_targets.py`](scripts/verify_targets.py) to check the development projects and [`python scripts/verify_catalog.py`](scripts/verify_catalog.py) to check the release pins and catalog metadata. The [release rehearsal](docs/RELEASES.md) builds unsigned candidates from this repository. Public downloads and RCC6 production signing remain in their original repositories.
 
 Root documentation and catalog code are MIT licensed. The target directories and release submodules retain their own upstream and third-party licenses.

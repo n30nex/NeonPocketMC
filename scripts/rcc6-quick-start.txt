@@ -1,0 +1,21 @@
+NeonPocketMC RCC6 Ultimate Observer Setup
+=================================
+
+1. Keep USB and a tuned LoRa antenna connected.
+2. Flash the application image at 0x10000. Do not erase flash.
+3. Windows: double-click Configure-RCC6-Windows.cmd
+4. Linux: run sh configure-rcc6-linux.sh
+5. Follow the numbered questions. Do not disconnect until the wizard says it is safe.
+
+OPEN THE DASHBOARD
+- The wizard prints the exact http://DEVICE-IP/ address.
+- Later, use a 115200-baud USB terminal and run: get wifi.status
+- Use http://, not https://, from a device on the same local network.
+- Sign in with the admin password chosen during setup.
+- A new/unconfigured unit provides MeshCore-Setup-XXXX at http://192.168.4.1/
+
+RECOVERY
+- If Wi-Fi says disconnected, keep USB attached and rerun the configurator.
+- The RCC6 requires a local 2.4 GHz Wi-Fi network.
+- Router DHCP can change the IP; reserve it in the router if needed.
+- Read SETUP_AND_HELP.md for radio, MQTT, broker, flashing, and troubleshooting help.
